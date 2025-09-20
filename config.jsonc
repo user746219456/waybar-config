@@ -1,0 +1,125 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 10,
+  "margin": "10 40 0 40",
+  "modules-left": ["custom/arch", "hyprland/workspaces"],
+  "modules-center": ["clock"],
+  "modules-right": ["tray", "cpu", "memory", "pulseaudio", "pulseaudio#microphone", "network", "battery", "hyprland/language", "custom/power"],
+
+  "custom/arch": {
+    "format": "󰣇",
+    "tooltip": false,
+    "on-click": "rofi -show drun"
+  },
+
+  "hyprland/language": {
+    "format": "󰌌 {}",
+    "format-en": "en",
+    "format-ru": "ru",
+    "tooltip": true
+  },
+  
+  "hyprland/workspaces": {
+    "disable-scroll": false,
+    "format": "{name}",
+    "all-outputs": true,
+    "format-icons": {
+      "1": "1",
+      "2": "2", 
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "default": " "
+    },
+    "persistent_workspaces": {
+      "*": 5
+    }
+  },
+
+  "clock": {
+    "format": "󰥔 {:%H:%M 󰃮 %d.%m.%Y}",
+    "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+  },
+
+  "cpu": {
+    "format": " {usage}%",
+    "interval": 3,
+    "tooltip": true
+  },
+
+  "memory": {
+    "format": " {used:0.1f}Gb",
+    "interval": 5,
+    "tooltip": true
+  },
+
+    "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰖁 {volume}%",
+    "format-bluetooth": "󰂰 {volume}%",
+    "format-bluetooth-muted": "󰖁 {volume}%",
+    "format-icons": {
+      "headphone": "󰋋",
+      "hands-free": "󰋎",
+      "headset": "󰋎",
+      "phone": "󰂞",
+      "portable": "󰂄",
+      "car": "󰄋",
+      "default": ["󰕿", "󰖀", "󰕾"]
+    },
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "on-click-middle": "pamixer -t",
+    "on-click-right": "pamixer --default-source -t",
+    "on-scroll-up": "pamixer -i 5",
+    "on-scroll-down": "pamixer -d 5",
+    "reverse-scrolling": false,
+    "tooltip": false
+  },
+
+  "pulseaudio#microphone": {
+    "format": "{format_source}",
+    "format-source": "󰍬 {volume}%",
+    "format-source-muted": "󰍭 Muted",
+    "scroll-step": 5,
+    "on-click": "pavucontrol -t source",
+    "on-click-middle": "pamixer --default-source -t",
+    "on-scroll-up": "pamixer --default-source -i 5",
+    "on-scroll-down": "pamixer --default-source -d 5",
+    "reverse-scrolling": false,
+    "tooltip": false
+  },
+
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+    "format-charging": "󰂄 {capacity}%",
+    "tooltip": false
+  },
+
+  "network": {
+    "format-wifi": "󰖩 {signalStrength}%",
+    "format-ethernet": "󰈀 Connected",
+    "format-disconnected": "󰖪 Disconnected",
+    "tooltip-format": "{ifname}\n{ipaddr}\n {bandwidthDownBytes}  {bandwidthUpBytes}",
+    "tooltip": true
+  },
+
+  "tray": {
+    "icon-size": 20,
+    "spacing": 5,
+    "tooltip": true
+  },
+
+  "custom/power": {
+    "format": "󰐥 Power",
+    "tooltip": true,
+    "tooltip-format": "Power Menu",
+    "on-click": "wlogout"
+  }
+}
